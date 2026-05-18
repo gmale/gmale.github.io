@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Gorham — Software Engineer</title>
+<meta name="description" content="Software Engineer at Meta. Shepherding client-side GraphQL at WhatsApp.">
+<meta property="og:title" content="Kevin Gorham">
+<meta property="og:description" content="Shepherding client-side GraphQL at WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="profile.jpg">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --fg: #ededed;
+    --fg-muted: #8a8a8a;
+    --fg-subtle: #525252;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --card-bg: rgba(255, 255, 255, 0.02);
+    --card-bg-hover: rgba(255, 255, 255, 0.045);
+    --accent-glow: rgba(120, 119, 198, 0.18);
+    --accent-glow-2: rgba(63, 134, 255, 0.10);
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-glow), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 85% 10%, var(--accent-glow-2), transparent 70%);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  /* Subtle grid texture, masked so it fades out toward edges */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 112px 32px 96px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 72px 24px 64px; }
+  }
+
+  /* Staggered fade-in on load */
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .reveal.d1 { animation-delay: 0.05s; }
+  .reveal.d2 { animation-delay: 0.15s; }
+  .reveal.d3 { animation-delay: 0.25s; }
+  .reveal.d4 { animation-delay: 0.40s; }
+  .reveal.d5 { animation-delay: 0.55s; }
+  .reveal.d6 { animation-delay: 0.70s; }
+
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Avatar */
+  .avatar-wrap {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 28px;
+  }
+
+  .avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(from 180deg, rgba(120,119,198,0.4), rgba(63,134,255,0.2), rgba(120,119,198,0.4));
+    filter: blur(12px);
+    opacity: 0.6;
+    z-index: -1;
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 0 0 4px var(--bg), 0 8px 32px rgba(0,0,0,0.5);
+    display: block;
+  }
+
+  /* Status pill */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12.5px;
+    color: var(--fg-muted);
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    letter-spacing: -0.01em;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* Headline */
+  h1 {
+    font-size: clamp(40px, 7vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-top: 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .bio {
+    font-size: 19px;
+    color: var(--fg-muted);
+    margin-top: 20px;
+    line-height: 1.5;
+    letter-spacing: -0.011em;
+    max-width: 480px;
+  }
+
+  /* Sections */
+  section {
+    margin-top: 72px;
+  }
+
+  .section-label {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--fg-subtle);
+    margin-bottom: 16px;
+  }
+
+  /* Talk card */
+  .talk-card {
+    display: block;
+    padding: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .talk-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 80%) var(--my, 0%), rgba(120, 119, 198, 0.14), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .talk-card:hover {
+    border-color: var(--border-strong);
+    background: var(--card-bg-hover);
+    transform: translateY(-2px);
+  }
+
+  .talk-card:hover::before { opacity: 1; }
+
+  .talk-meta {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--fg-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .talk-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--fg);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .talk-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    color: var(--fg-muted);
+    font-size: 14px;
+    transition: color 0.2s ease, gap 0.2s ease;
+  }
+
+  .talk-card:hover .talk-arrow {
+    color: var(--fg);
+    gap: 10px;
+  }
+
+  /* Link list */
+  .links {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: var(--fg);
+    font-size: 15px;
+    transition: background 0.15s ease, padding 0.2s ease;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .link:last-child { border-bottom: none; }
+
+  .link:hover {
+    background: var(--card-bg-hover);
+    padding-left: 24px;
+  }
+
+  .link-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 450;
+  }
+
+  .link-handle {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--fg-subtle);
+    transition: color 0.2s ease;
+  }
+
+  .link:hover .link-handle { color: var(--fg-muted); }
+
+  footer {
+    margin-top: 96px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    color: var(--fg-subtle);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { animation: none; opacity: 1; transform: none; }
+    .status-dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="reveal d1 avatar-wrap">
+    <img src="profile.jpg" alt="Kevin Gorham" class="avatar">
+  </div>
+
+  <div class="reveal d2">
+    <span class="status">
+      <span class="status-dot"></span>
+      Software Engineer · Meta
+    </span>
+  </div>
+
+  <h1 class="reveal d3">Kevin Gorham</h1>
+
+  <p class="bio reveal d4">
+    Shepherding client-side GraphQL at WhatsApp.
+  </p>
+
+  <section class="reveal d5">
+    <div class="section-label">Latest Talk</div>
+    <a
+      href="https://graphql.org/conf/2026/schedule/da4024be753754cfdcf532eda0bc53fb/?name=An%20Alternative%20To%20JSON%20Responses:%20Argo%20in%20WhatsApp%20-%20Kevin%20Gorham,%20Meta"
+      class="talk-card"
+      target="_blank"
+      rel="noopener"
+      onmousemove="this.style.setProperty('--mx', (event.offsetX/this.offsetWidth*100)+'%'); this.style.setProperty('--my', (event.offsetY/this.offsetHeight*100)+'%');"
+    >
+      <div class="talk-meta">GraphQLConf 2026</div>
+      <div class="talk-title">An Alternative To JSON Responses: Argo in WhatsApp</div>
+      <span class="talk-arrow">View on graphql.org <span aria-hidden="true">→</span></span>
+    </a>
+  </section>
+
+  <section class="reveal d6">
+    <div class="section-label">Elsewhere</div>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/gmale" class="link" target="_blank" rel="noopener">
+        <span class="link-name">LinkedIn</span>
+        <span class="link-handle">/in/gmale</span>
+      </a>
+      <a href="https://github.com/YOUR_GITHUB_USERNAME" class="link" target="_blank" rel="noopener">
+        <span class="link-name">GitHub</span>
+        <span class="link-handle">@YOUR_GITHUB_USERNAME</span>
+      </a>
+      <a href="mailto:you@example.com" class="link">
+        <span class="link-name">Email</span>
+        <span class="link-handle">you@example.com</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="reveal d6">
+    <span>© 2026 Kevin Gorham</span>
+    <span>Indianapolis, IN</span>
+  </footer>
+
+</div>
+</body>
+</html>
